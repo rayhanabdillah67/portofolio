@@ -8,54 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
-    .wrap {
-      padding-top: 18px;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      align-items: stretch;
-      background: #161c42;
-      border: 1.5px solid #ffffff;
-      border-radius: 999px;
-      overflow: hidden;
-      box-shadow: 2px 3px 0 #050718;
-    }
-
-    .lang-switch button {
-      border: none;
-      background: #161c42;
-      color: #ffffff;
-      padding: 5px 11px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-    }
-
-    .lang-switch button + button {
-      border-left: 1.5px solid #ffffff;
-    }
-
-    .lang-switch button.active {
-      background: #7d8eff;
-      color: #ffffff;
-    }
-
-    .contact-box {
-      margin-top: 40px;
-    }
-
     .contact-group-label {
       margin: 20px 0 10px;
       font-weight: 700;
@@ -64,22 +16,15 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <nav aria-label="Navigasi">
-        <a href="/">Beranda</a>
-        <a href="/pengalaman">Pengalaman</a>
-        <a href="/proyek">Proyek</a>
-        <a href="/keahlian">Keahlian</a>
-        <a href="/pelatihan">Pelatihan</a>
-        <a href="/pendidikan">Pendidikan</a>
-        <a href="/kontak" aria-current="page">Kontak</a>
-      </nav>
-
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" id="btn-id" class="active">ID</button>
-        <button type="button" id="btn-en">EN</button>
-      </div>
-    </div>
+    <nav aria-label="Navigasi">
+      <a href="/">Beranda</a>
+      <a href="/pengalaman">Pengalaman</a>
+      <a href="/proyek">Proyek</a>
+      <a href="/keahlian">Keahlian</a>
+      <a href="/pelatihan">Pelatihan</a>
+      <a href="/pendidikan">Pendidikan</a>
+      <a href="/kontak" aria-current="page">Kontak</a>
+    </nav>
 
     <main>
       <section id="kontak" class="contact-box">
@@ -127,37 +72,27 @@
         }
       };
 
-      function applyContactLang(lang) {
-        const currentLang = lang === "en" ? "en" : "id";
-        const dict = contactText[currentLang];
-
-        document.documentElement.lang = currentLang;
-        localStorage.setItem("lang", currentLang);
-        localStorage.setItem("site_lang", currentLang);
+      function syncContactLang() {
+        const isEn =
+          document.documentElement.lang === "en" ||
+          localStorage.getItem("lang") === "en" ||
+          localStorage.getItem("site_lang") === "en";
+        const dict = isEn ? contactText.en : contactText.id;
 
         Object.entries(dict).forEach(([key, val]) => {
           const el = document.querySelector(`[data-i18n="${key}"]`);
           if (el) el.textContent = val;
         });
-
-        const btnId = document.getElementById("btn-id");
-        const btnEn = document.getElementById("btn-en");
-        if (btnId && btnEn) {
-          btnId.classList.toggle("active", currentLang === "id");
-          btnEn.classList.toggle("active", currentLang === "en");
-        }
       }
 
       document.addEventListener("DOMContentLoaded", () => {
-        const saved =
-          localStorage.getItem("lang") ||
-          localStorage.getItem("site_lang") ||
-          document.documentElement.lang ||
-          "id";
-        applyContactLang(saved);
-
-        document.getElementById("btn-id")?.addEventListener("click", () => applyContactLang("id"));
-        document.getElementById("btn-en")?.addEventListener("click", () => applyContactLang("en"));
+        syncContactLang();
+        document.addEventListener("click", (e) => {
+          const txt = e.target?.textContent?.trim().toUpperCase();
+          if (txt === "ID" || txt === "EN") {
+            setTimeout(syncContactLang, 30);
+          }
+        });
       });
     })();
   </script>
