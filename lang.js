@@ -47,4 +47,16 @@
       try { localStorage.setItem(KEY, lang); } catch (e) {}
     });
   });
+
+  // Set favicon inisial "R" secara otomatis di semua halaman
+  var faviconHref =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237d8eff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2314183a'%3ER%3C/text%3E%3C/svg%3E";
+  var iconLink = document.querySelector("link[rel~='icon']");
+  if (!iconLink) {
+    iconLink = document.createElement("link");
+    iconLink.rel = "icon";
+    document.head.appendChild(iconLink);
+  }
+  iconLink.type = "image/svg+xml";
+  iconLink.href = faviconHref;
 })();
