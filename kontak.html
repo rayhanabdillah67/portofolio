@@ -22,27 +22,33 @@
 
     .lang-switch {
       display: inline-flex;
-      align-items: center;
-      background: #14183a;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      align-items: stretch;
+      background: #161c42;
+      border: 2px solid #ffffff;
       border-radius: 999px;
       overflow: hidden;
+      box-shadow: 3px 4px 0 #050718;
     }
 
     .lang-switch button {
       border: none;
-      background: transparent;
+      background: #161c42;
       color: #ffffff;
-      padding: 7px 13px;
+      padding: 8px 18px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
       cursor: pointer;
     }
 
+    .lang-switch button + button {
+      border-left: 1.5px solid #ffffff;
+    }
+
     .lang-switch button.active {
-      background: #4f6ef7;
+      background: #7d8eff;
       color: #ffffff;
     }
 
