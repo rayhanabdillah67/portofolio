@@ -1,165 +1,39 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kontak – Rayhan Abdillah Margana</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-  <style>
-    .wrap {
-      padding-top: 28px;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      align-items: stretch;
-      background: #161c42;
-      border: 1.5px solid #ffffff;
-      border-radius: 999px;
-      overflow: hidden;
-      box-shadow: 2px 3px 0 #050718;
-    }
-
-    .lang-switch button {
-      border: none;
-      background: #161c42;
-      color: #ffffff;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-    }
-
-    .lang-switch button + button {
-      border-left: 1.5px solid #ffffff;
-    }
-
-    .lang-switch button.active {
-      background: #7d8eff;
-      color: #ffffff;
-    }
-
-    .contact-box {
-      margin-top: 40px;
-    }
-
-    .contact-group-label {
-      margin: 20px 0 10px;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Contact – Rayhan Abdillah Margana">Kontak – Rayhan Abdillah Margana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <nav aria-label="Navigasi">
-        <a href="/">Beranda</a>
-        <a href="/pengalaman">Pengalaman</a>
-        <a href="/proyek">Proyek</a>
-        <a href="/keahlian">Keahlian</a>
-        <a href="/pelatihan">Pelatihan</a>
-        <a href="/pendidikan">Pendidikan</a>
-        <a href="/kontak" aria-current="page">Kontak</a>
-      </nav>
+<div class="wrap">
+<div class="top">
+<nav aria-label="Navigasi" data-en-aria-label="Navigation"><a href="/" data-en="Home">Beranda</a><a href="/pengalaman" data-en="Experience">Pengalaman</a><a href="/proyek" data-en="Projects">Proyek</a><a href="/keahlian" data-en="Skills">Keahlian</a><a href="/pelatihan" data-en="Training">Pelatihan</a><a href="/pendidikan" data-en="Education">Pendidikan</a><a href="/kontak" aria-current="page" data-en="Contact">Kontak</a></nav>
+<div class="lang" role="group" aria-label="Pilih bahasa" data-en-aria-label="Choose language"><button type="button" data-lang="id" lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button><button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button></div>
+</div>
 
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" id="btn-id" class="active">ID</button>
-        <button type="button" id="btn-en">EN</button>
-      </div>
-    </div>
+<main>
+<section id="kontak" class="contact-box">
+<h2 class="t" data-en="Let's talk">Yuk, ngobrol</h2>
+<p class="sub" data-en="Open to opportunities in finance, taxation, auditing, and data analysis.">Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.</p>
+<div class="contact">
+<a href="mailto:rayhanabdillah67@gmail.com">rayhanabdillah67@gmail.com</a>
+<a href="tel:+6281224656914">+62 8122-4656-914</a>
+<span data-en="Ciamis, West Java">Ciamis, Jawa Barat</span>
+</div>
+<div class="contact">
+<a href="https://www.instagram.com/rayhanabdllh/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.tiktok.com/@hanabdllh" target="_blank" rel="noopener noreferrer">TikTok</a>
+<a href="https://www.linkedin.com/in/rayhanabdilah/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+</section>
+</main>
 
-    <main>
-      <section id="kontak" class="contact-box">
-        <h2 class="t" data-i18n="contact_heading">Yuk, ngobrol</h2>
-        <p class="sub" data-i18n="contact_sub">Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.</p>
-
-        <!-- Grup 1: Kontak -->
-        <p class="sub contact-group-label" data-i18n="group_chat">Kontak</p>
-        <div class="contact">
-          <a href="mailto:rayhanabdillah67@gmail.com">rayhanabdillah67@gmail.com</a>
-          <a href="tel:+6281224656914">+62 8122-4656-914</a>
-          <span data-i18n="contact_location">Ciamis, Jawa Barat</span>
-        </div>
-
-        <!-- Grup 2: Sosial Media -->
-        <p class="sub contact-group-label" data-i18n="group_social">Sosial Media</p>
-        <div class="contact">
-          <a href="https://www.instagram.com/rayhanabdllh/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.tiktok.com/@hanabdllh" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <a href="https://www.linkedin.com/in/rayhanabdilah/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </section>
-    </main>
-
-    <p class="copy">© 2026 Rayhan Abdillah Margana</p>
-  </div>
-
-  <script src="/lang.js"></script>
-  <script>
-    (function () {
-      const contactText = {
-        id: {
-          contact_heading: "Yuk, ngobrol",
-          contact_sub: "Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.",
-          group_chat: "Kontak",
-          group_social: "Sosial Media",
-          contact_location: "Ciamis, Jawa Barat"
-        },
-        en: {
-          contact_heading: "Let's chat",
-          contact_sub: "Open to opportunities in finance, taxation, audit, and data analysis.",
-          group_chat: "Contact",
-          group_social: "Social Media",
-          contact_location: "Ciamis, West Java"
-        }
-      };
-
-      function applyContactLang(lang) {
-        const currentLang = lang === "en" ? "en" : "id";
-        const dict = contactText[currentLang];
-
-        document.documentElement.lang = currentLang;
-        localStorage.setItem("lang", currentLang);
-        localStorage.setItem("site_lang", currentLang);
-
-        Object.entries(dict).forEach(([key, val]) => {
-          const el = document.querySelector(`[data-i18n="${key}"]`);
-          if (el) el.textContent = val;
-        });
-
-        const btnId = document.getElementById("btn-id");
-        const btnEn = document.getElementById("btn-en");
-        if (btnId && btnEn) {
-          btnId.classList.toggle("active", currentLang === "id");
-          btnEn.classList.toggle("active", currentLang === "en");
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const saved =
-          localStorage.getItem("lang") ||
-          localStorage.getItem("site_lang") ||
-          document.documentElement.lang ||
-          "id";
-        applyContactLang(saved);
-
-        document.getElementById("btn-id")?.addEventListener("click", () => applyContactLang("id"));
-        document.getElementById("btn-en")?.addEventListener("click", () => applyContactLang("en"));
-      });
-    })();
-  </script>
+<p class="copy">© 2026 Rayhan Abdillah Margana</p>
+</div>
+<script src="/lang.js"></script>
 </body>
 </html>
