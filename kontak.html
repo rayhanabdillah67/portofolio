@@ -1,34 +1,90 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-en="Contact – Rayhan Abdillah Margana">Kontak – Rayhan Abdillah Margana</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kontak – Rayhan Abdillah Margana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<nav aria-label="Navigasi" data-en-aria-label="Navigation"><a href="/" data-en="Home">Beranda</a><a href="/pengalaman" data-en="Experience">Pengalaman</a><a href="/proyek" data-en="Projects">Proyek</a><a href="/keahlian" data-en="Skills">Keahlian</a><a href="/pelatihan" data-en="Training">Pelatihan</a><a href="/pendidikan" data-en="Education">Pendidikan</a><a href="/kontak" aria-current="page" data-en="Contact">Kontak</a></nav>
-<div class="lang" role="group" aria-label="Pilih bahasa" data-en-aria-label="Choose language"><button type="button" data-lang="id" lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button><button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button></div>
-</div>
+  <div class="wrap">
+    <nav aria-label="Navigasi">
+      <a href="/">Beranda</a>
+      <a href="/pengalaman">Pengalaman</a>
+      <a href="/proyek">Proyek</a>
+      <a href="/keahlian">Keahlian</a>
+      <a href="/pelatihan">Pelatihan</a>
+      <a href="/pendidikan">Pendidikan</a>
+      <a href="/kontak" aria-current="page">Kontak</a>
+    </nav>
 
-<main>
-<section id="kontak" class="contact-box">
-<h2 class="t" data-en="Let's talk">Yuk, ngobrol</h2>
-<p class="sub" data-en="Open to opportunities in finance, taxation, auditing, and data analysis.">Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.</p>
-<div class="contact">
-<a href="mailto:rayhanabdillah67@gmail.com">rayhanabdillah67@gmail.com</a>
-<a href="tel:+6281224656914">+62 8122-4656-914</a>
-<span data-en="Ciamis, West Java">Ciamis, Jawa Barat</span>
-</div>
-</section>
-</main>
+    <main>
+      <section id="kontak" class="contact-box">
+        <h2 class="t" data-i18n="contact_heading">Yuk, ngobrol</h2>
+        <p class="sub" data-i18n="contact_sub">Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.</p>
 
-<p class="copy">© 2026 Rayhan Abdillah Margana</p>
-</div>
-<script src="/lang.js"></script>
+        <div class="contact">
+          <a href="mailto:rayhanabdillah67@gmail.com">rayhanabdillah67@gmail.com</a>
+          <a href="tel:+6281224656914">+62 8122-4656-914</a>
+          <span data-i18n="contact_location">Ciamis, Jawa Barat</span>
+        </div>
+
+        <div class="contact" style="margin-top: 12px;">
+          <a href="https://www.instagram.com/rayhanabdllh/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@hanabdllh" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.linkedin.com/in/rayhanabdilah/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </section>
+    </main>
+
+    <p class="copy">© 2026 Rayhan Abdillah Margana</p>
+  </div>
+
+  <script src="/lang.js"></script>
+  <script>
+    (function () {
+      const contactText = {
+        id: {
+          contact_heading: "Yuk, ngobrol",
+          contact_sub: "Terbuka untuk peluang di bidang keuangan, perpajakan, audit, dan analisis data.",
+          contact_location: "Ciamis, Jawa Barat"
+        },
+        en: {
+          contact_heading: "Let's chat",
+          contact_sub: "Open to opportunities in finance, taxation, audit, and data analysis.",
+          contact_location: "Ciamis, West Java"
+        }
+      };
+
+      function syncContactLang() {
+        const isEn =
+          document.documentElement.lang === "en" ||
+          localStorage.getItem("lang") === "en" ||
+          localStorage.getItem("site_lang") === "en";
+        const dict = isEn ? contactText.en : contactText.id;
+
+        Object.entries(dict).forEach(([key, val]) => {
+          const el = document.querySelector(`[data-i18n="${key}"]`);
+          if (el) el.textContent = val;
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        syncContactLang();
+        document.querySelectorAll("button, a, span, div").forEach((el) => {
+          if (el.children.length === 0) {
+            const txt = el.textContent.trim().toUpperCase();
+            if (txt === "ID" || txt === "EN") {
+              el.addEventListener("click", () => {
+                setTimeout(syncContactLang, 30);
+              });
+            }
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
